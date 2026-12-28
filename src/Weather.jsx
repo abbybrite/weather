@@ -18,7 +18,7 @@ const Weather = () => {
       setError("Enter a city name.");
       return;
     }
-    setForecastData([])
+    setForecastData([]);
     setError("");
     setLoading(true);
 
@@ -27,7 +27,7 @@ const Weather = () => {
 
       // 1. today's weather
       const weatherResponse = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`,
+        `/api/weather?city=${encodeURIComponent(city)}`,
       );
 
       if (!weatherResponse.ok) {
@@ -39,7 +39,7 @@ const Weather = () => {
 
       // 2. the forecast
       const forecastResponse = await fetch(
-        `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`,
+        `/api/weather?city=${encodeURIComponent(city)}&type=forecast`,
       );
 
       if (!forecastResponse.ok) {
@@ -56,7 +56,7 @@ const Weather = () => {
       setForecastData(dailyForecast);
     } catch (err) {
       setError("City not found or connection problem.");
-      setWeatherData(null)
+      setWeatherData(null);
     } finally {
       setLoading(false);
     }
